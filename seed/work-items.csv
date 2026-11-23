@@ -1,0 +1,6 @@
+Work Item Type,Title,State,Priority,Tags,Description
+User Story,List catalog items with paging,New,2,az401-demo;placeholder,"PLACEHOLDER SAMPLE data. As a client I can request /api/items?limit=N."
+User Story,Publish @az401/demo-utils to az401-feed,New,2,az401-demo;placeholder;artifacts,"PLACEHOLDER SAMPLE data. Version the library with SemVer and publish from the pipeline."
+User Story,Add coverage gate to the build,New,2,az401-demo;placeholder;quality,"PLACEHOLDER SAMPLE data. Fail the build when line coverage is below coverage-threshold.txt."
+Task,Document local setup in README,New,3,az401-demo;placeholder,"PLACEHOLDER SAMPLE data."
+Bug,limit=0 returns every item instead of 400,Active,1,az401-demo;placeholder,"PLACEHOLDER SAMPLE data. Repro: GET /api/items?limit=0. Expected 400 Bad Request. Actual 200 with all items. See docs/sample-error.log."

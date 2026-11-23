@@ -1,0 +1,47 @@
+{
+  "_note": "PLACEHOLDER SAMPLE data for the az401-demo Azure DevOps project (Agile process). Not the final course data.",
+  "project": "az401-demo",
+  "process": "Agile",
+  "workItems": [
+    {
+      "Work Item Type": "User Story",
+      "Title": "List catalog items with paging",
+      "State": "New",
+      "Priority": "2",
+      "Tags": "az401-demo;placeholder",
+      "Description": "PLACEHOLDER SAMPLE data. As a client I can request /api/items?limit=N."
+    },
+    {
+      "Work Item Type": "User Story",
+      "Title": "Publish @az401/demo-utils to az401-feed",
+      "State": "New",
+      "Priority": "2",
+      "Tags": "az401-demo;placeholder;artifacts",
+      "Description": "PLACEHOLDER SAMPLE data. Version the library with SemVer and publish from the pipeline."
+    },
+    {
+      "Work Item Type": "User Story",
+      "Title": "Add coverage gate to the build",
+      "State": "New",
+      "Priority": "2",
+      "Tags": "az401-demo;placeholder;quality",
+      "Description": "PLACEHOLDER SAMPLE data. Fail the build when line coverage is below coverage-threshold.txt."
+    },
+    {
+      "Work Item Type": "Task",
+      "Title": "Document local setup in README",
+      "State": "New",
+      "Priority": "3",
+      "Tags": "az401-demo;placeholder",
+      "Description": "PLACEHOLDER SAMPLE data."
+    },
+    {
+      "Work Item Type": "Bug",
+      "Title": "limit=0 returns every item instead of 400",
+      "State": "Active",
+      "Priority": "1",
+      "Tags": "az401-demo;placeholder",
+      "Description": "PLACEHOLDER SAMPLE data. Repro: GET /api/items?limit=0. Expected 400 Bad Request. Actual 200 with all items. See docs/sample-error.log."
+    }
+  ]
+}
