@@ -1,0 +1,9 @@
+{
+  "name": "@az401/demo-utils",
+  "version": "0.1.0",
+  "description": "PLACEHOLDER SAMPLE — not the final course app. Tiny helper library used to demo Azure Artifacts feeds, views and versioning.",
+  "main": "src/index.js",
+  "files": ["src"],
+  "license": "MIT",
+  "publishConfig": {}
+}

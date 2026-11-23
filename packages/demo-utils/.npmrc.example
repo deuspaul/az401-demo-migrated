@@ -1,0 +1,4 @@
+; DEMO-05 step 2: replace with the registry line copied from Artifacts → az401-feed → Connect to feed → npm.
+; Registry URL only. No credentials in this file.
+registry=https://pkgs.dev.azure.com/<ORGANIZATION>/az401-demo/_packaging/az401-feed/npm/registry/
+always-auth=true
