@@ -1,3 +1,4 @@
+<!-- PLACEHOLDER: build status badge goes here after DEMO-06 -->
 > ## ⚠️ PLACEHOLDER SAMPLE — not the final course app
 > This repository is a minimal stand-in built only so the AZ-401 demos (DEMO-00 to DEMO-06) can be recorded.
 > It will be replaced by the final course sample app. Do not treat its code, names or numbers as course content.
