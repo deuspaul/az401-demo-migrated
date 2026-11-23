@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+test-results/
+.npmrc
+!packages/demo-utils/.npmrc.example
+*.log
+!docs/sample-error.log
