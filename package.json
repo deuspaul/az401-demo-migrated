@@ -20,5 +20,8 @@
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
     "supertest": "7.3.2"
+  },
+  "dependencies": {
+    "lodash": "4.17.15"
   }
 }
