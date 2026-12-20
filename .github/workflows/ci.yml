@@ -1,6 +1,5 @@
-# PLACEHOLDER SAMPLE — not the final course app
-# Required status check for the DEMO-03 ruleset: job name "build-and-test".
-name: ci
+# CI: matrix build via reusable workflow, then environment-gated deploy.
+name: CI
 on:
   pull_request:
   push:
@@ -8,19 +7,34 @@ on:
 permissions:
   contents: read
 jobs:
-  build-and-test:
+  build-test:
+    name: build-test
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+    uses: ./.github/workflows/build-reusable.yml
+    with:
+      node-version: ${{ matrix.node-version }}
+  deploy-staging:
+    needs: build-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+    environment: staging
+    concurrency:
+      group: staging-deploy
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run coverage:check
-      - name: Secret pattern scan
-        run: ./scripts/scan-secrets.sh
+      - name: Deploy to staging
+        run: echo "Deploying ${GITHUB_SHA} to staging"
+
+
+
+
+
+
+
 
 
 
