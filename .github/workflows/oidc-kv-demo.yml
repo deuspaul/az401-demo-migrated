@@ -1,0 +1,87 @@
+name: DEMO-11 OIDC Key Vault
+on:
+  workflow_dispatch:
+
+jobs:
+  production-read:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Azure login via OIDC (no stored secret)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Read DemoApiKey and mask it
+        id: read
+        run: |
+          value=$(az keyvault secret show --vault-name kv-az401-lab-1220 --name DemoApiKey --query value -o tsv)
+          echo "::add-mask::$value"
+          echo "value=$value" >> "$GITHUB_OUTPUT"
+
+      - name: Accidental echo is masked in the log
+        run: echo "DemoApiKey = ${{ steps.read.outputs.value }}"
+
+      - name: Safer pattern - secret only in this step's env
+        env:
+          DEMO_API_KEY: ${{ steps.read.outputs.value }}
+        run: echo "DemoApiKey length ${#DEMO_API_KEY} (value never printed)"
+
+  no-env-fail:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Azure login without the production environment (expected to fail)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
