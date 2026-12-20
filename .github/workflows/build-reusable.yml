@@ -1,0 +1,48 @@
+# Reusable build + test workflow (called with `uses:`), version it with tags for other repos.
+name: build-reusable
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version to build and test on
+        type: string
+        default: "22"
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    name: build-and-test (node ${{ inputs.node-version }})
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ inputs.node-version }}
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run coverage:check
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
