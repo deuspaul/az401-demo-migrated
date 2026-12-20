@@ -7,7 +7,7 @@ describe('API', () => {
   test('GET /api/items returns all items', async () => {
     const res = await request(server).get('/api/items');
     expect(res.status).toBe(200);
-    expect(res.body).toHaveLength(4);
+    expect(res.body).toHaveLength(5);
   });
   test('GET /api/items?limit=2 returns two items', async () => {
     const res = await request(server).get('/api/items?limit=2');
